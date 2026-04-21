@@ -1,0 +1,47 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+  <div class="card shadow p-4" style="width: 400px">
+    <h3 class="text-center text-success mb-4">Task Management Login</h3>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" class="form-control" formControlName="email" />
+
+        <small
+          class="text-danger"
+          *ngIf="form.get('email')?.touched && form.get('email')?.invalid"
+        >
+          Enter valid email
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <label>Password</label>
+        <input
+          type="password"
+          class="form-control"
+          formControlName="password"
+        />
+
+        <small
+          class="text-danger"
+          *ngIf="form.get('password')?.touched && form.get('password')?.invalid"
+        >
+          Minimum 6 characters
+        </small>
+      </div>
+
+      <button
+        class="btn btn-success w-100"
+        [disabled]="form.invalid || loading()"
+      >
+        <span *ngIf="!loading()">Login</span>
+        <span *ngIf="loading()">Loading...</span>
+      </button>
+
+      <div class="text-danger mt-3 text-center" *ngIf="errorMessage()">
+        {{ errorMessage() }}
+      </div>
+    </form>
+  </div>
+</div>

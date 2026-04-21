@@ -1,0 +1,60 @@
+<div class="container mt-5 mb-5">
+  <div class="card shadow-lg">
+    <div
+      class="card-header bg-success text-white d-flex justify-content-between"
+    >
+      <h4>Task List</h4>
+
+      <button
+        #closeBtn
+        class="btn btn-light btn-sm"
+        data-bs-toggle="modal"
+        data-bs-target="#createTaskModal"
+      >
+        ➕ Add Task
+      </button>
+    </div>
+
+    <ul class="list-group list-group-flush">
+      <!-- @for is part of Angular’s new control flow syntax, which is designed to be more efficient than *ngFor. 
+       It reduces the overhead of structural directives and improves rendering performance. -->
+
+      <!-- Using track task.id allows Angular to identify list items uniquely. When
+      the task list changes, Angular only updates the modified items instead of
+      re-rendering the entire list. -->
+
+      <!-- The async pipe automatically subscribes to the Observable and unsubscribes when the component is destroyed. -->
+
+      @for (task of tasks$ | async; track task.id) {
+        <li class="list-group-item">
+          <app-task-item [task]="task"></app-task-item>
+        </li>
+      } @empty {
+        <li class="list-group-item text-center text-muted py-4">
+          No tasks available
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="createTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">Create Task</h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <app-create-task (formEvent)="addTaskEvent($event)"></app-create-task>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

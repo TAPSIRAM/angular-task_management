@@ -1,0 +1,18 @@
+<div class="container mt-4">
+  <nav class="simple-nav">
+    <a
+      class="nav-link"
+      routerLink="/pages/task-management"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Task Management
+    </a>
+
+    <button (click)="logout()" class="btn btn-sm btn-outline-danger ms-auto">
+      Logout
+    </button>
+  </nav>
+
+  <router-outlet></router-outlet>
+</div>

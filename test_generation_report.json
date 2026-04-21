@@ -1,0 +1,11 @@
+{
+  "generated": [
+    "src\\app\\components\\create-task\\create-task.component.ts",
+    "src\\app\\components\\login\\login.component.ts",
+    "src\\app\\components\\pages\\pages.component.ts",
+    "src\\app\\components\\task-item\\task-item.component.ts",
+    "src\\app\\components\\task-list\\task-list.component.ts"
+  ],
+  "skipped": [],
+  "failed": []
+}

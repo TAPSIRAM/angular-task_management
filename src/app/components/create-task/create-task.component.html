@@ -1,0 +1,61 @@
+<div class="container mt-4">
+  <div class="card shadow-lg border-0 task-form-card">
+    <div class="card-body">
+      <form [formGroup]="taskForm" (ngSubmit)="createTask()">
+        <!-- Title -->
+        <div class="form-floating mb-4">
+          <input
+            type="text"
+            class="form-control"
+            id="taskTitle"
+            placeholder="Task Title"
+            formControlName="title"
+          />
+          <label for="taskTitle">Task Title</label>
+
+          <div
+            class="text-danger small mt-2"
+            *ngIf="
+              taskForm.get('title')?.touched && taskForm.get('title')?.invalid
+            "
+          >
+            Title is required (min 3 characters)
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-floating mb-4">
+          <textarea
+            class="form-control"
+            placeholder="Task Description"
+            id="taskDescription"
+            style="height: 120px"
+            formControlName="description"
+          ></textarea>
+          <label for="taskDescription">Task Description</label>
+
+          <div
+            class="text-danger small mt-2"
+            *ngIf="
+              taskForm.get('description')?.touched &&
+              taskForm.get('description')?.invalid
+            "
+          >
+            Description is required
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="d-grid">
+          <button
+            type="submit"
+            class="btn btn-success btn-lg"
+            [disabled]="taskForm.invalid"
+          >
+            Add Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
